@@ -1,0 +1,501 @@
+
+/* =========================================
+   PENGELOLAAN KOLEKSI BUKU
+   PERPUSTAKAAN AL-KAUTSAR MAN 2 REMBANG
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+.pengelolaan-buku {
+    width: min(1200px, 94%);
+    margin: 40px auto 60px;
+    color: #1A1A1A;
+    font-family: "Lato", sans-serif;
+}
+
+/* =========================================
+   PANEL TAMBAH BUKU
+========================================= */
+
+.panel-tambah-buku,
+.panel-daftar-buku {
+    background: #FFFFFF;
+    border: 1px solid #E2DBD0;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(26, 26, 26, 0.05);
+}
+
+.judul-panel {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    margin-bottom: 28px;
+}
+
+.ikon-buku,
+.ikon-daftar {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAF1E6;
+    color: #103713;
+    border-radius: 12px;
+    font-size: 27px;
+}
+
+.judul-panel h1,
+.judul-daftar h2 {
+    color: #103713;
+    font-family: "Roboto Condensed", sans-serif;
+    margin: 0 0 7px;
+}
+
+.judul-panel h1 {
+    font-size: 30px;
+}
+
+.judul-panel p,
+.judul-daftar p {
+    color: #6B6B6B;
+    margin: 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* =========================================
+   PESAN
+========================================= */
+
+.pesan-koleksi {
+    padding: 14px 17px;
+    border-radius: 9px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.pesan-koleksi.sukses {
+    color: #17612C;
+    background: #E8F5E9;
+    border: 1px solid #B7DDBB;
+}
+
+.pesan-koleksi.error {
+    color: #A32929;
+    background: #FCECEC;
+    border: 1px solid #E9BABA;
+}
+
+/* =========================================
+   FORM TAMBAH BUKU
+========================================= */
+
+.form-grid-buku {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 25px;
+}
+
+.form-buku-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.form-buku-group.full {
+    grid-column: 1 / -1;
+}
+
+.form-buku-group label {
+    color: #103713;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-buku-group input,
+.form-buku-group select {
+    width: 100%;
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #D8D5CE;
+    border-radius: 9px;
+    background: #FFFDF5;
+    color: #1A1A1A;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-buku-group input:focus,
+.form-buku-group select:focus {
+    border-color: #628B35;
+    box-shadow: 0 0 0 3px rgba(98, 139, 53, 0.13);
+}
+
+.form-buku-group input[type="file"] {
+    background: #FFFFFF;
+    padding: 11px;
+}
+
+.form-buku-group small {
+    color: #777777;
+    font-size: 12px;
+}
+
+/* =========================================
+   TOMBOL FORM
+========================================= */
+
+.aksi-form-buku {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.btn-simpan-buku,
+.btn-kembali-dashboard {
+    min-height: 48px;
+    padding: 13px 23px;
+    border-radius: 9px;
+    font-family: "Lato", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-simpan-buku {
+    color: #FFFFFF;
+    background: #103713;
+    border: 1px solid #103713;
+}
+
+.btn-simpan-buku:hover {
+    background: #24582A;
+    transform: translateY(-1px);
+}
+
+.btn-kembali-dashboard {
+    color: #103713;
+    background: #E2DBD0;
+    border: 1px solid #E2DBD0;
+}
+
+.btn-kembali-dashboard:hover {
+    background: #D5CCBE;
+}
+
+/* =========================================
+   DAFTAR KOLEKSI
+========================================= */
+
+.judul-daftar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.judul-daftar-kiri {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.judul-daftar h2 {
+    font-size: 25px;
+}
+
+.ikon-daftar {
+    font-size: 23px;
+}
+
+/* =========================================
+   PENCARIAN BUKU
+========================================= */
+
+.form-cari-buku {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: min(340px, 100%);
+    padding: 5px 7px 5px 13px;
+    border: 1px solid #D8D5CE;
+    border-radius: 9px;
+    background: #FFFDF5;
+}
+
+.form-cari-buku span {
+    color: #628B35;
+    font-size: 21px;
+}
+
+.form-cari-buku input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 2px;
+    font-family: "Lato", sans-serif;
+    font-size: 13px;
+}
+
+.form-cari-buku button {
+    border: none;
+    border-radius: 7px;
+    background: #103713;
+    color: #FFFFFF;
+    padding: 9px 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.form-cari-buku button:hover {
+    background: #24582A;
+}
+
+/* =========================================
+   TABEL KOLEKSI BUKU
+========================================= */
+
+.tabel-buku-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #E8E4DC;
+    border-radius: 10px;
+}
+
+.tabel-buku-admin {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #FFFFFF;
+}
+
+.tabel-buku-admin thead {
+    background: #103713;
+    color: #FFFFFF;
+}
+
+.tabel-buku-admin th {
+    padding: 16px 13px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tabel-buku-admin td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #EEEAE3;
+    color: #333333;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.tabel-buku-admin tbody tr:hover {
+    background: #FAFCF7;
+}
+
+.tabel-buku-admin tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.sampul-tabel-buku {
+    width: 65px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid #E2DBD0;
+    display: block;
+}
+
+.sampul-tidak-ada {
+    width: 65px;
+    height: 88px;
+    border-radius: 5px;
+    background: #F1EEE8;
+    color: #777777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    padding: 5px;
+}
+
+.judul-tabel-buku {
+    min-width: 190px;
+    font-weight: 700;
+    color: #103713 !important;
+}
+
+.label-kategori {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #EAF1E6;
+    color: #24582A;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TOMBOL HAPUS
+========================================= */
+
+.btn-hapus-buku {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 7px;
+    background: #FCEAEA;
+    color: #B32626;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    white-space: nowrap;
+}
+
+.btn-hapus-buku:hover {
+    background: #B32626;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   DATA KOSONG
+========================================= */
+
+.data-kosong {
+    padding: 35px !important;
+    text-align: center;
+    color: #777777 !important;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.bagian-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.bagian-pagination p {
+    color: #777777;
+    font-size: 13px;
+    margin: 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pagination a {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #E2DBD0;
+    border-radius: 7px;
+    color: #103713;
+    background: #FFFFFF;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagination a:hover,
+.pagination a.aktif {
+    color: #FFFFFF;
+    background: #103713;
+    border-color: #103713;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .pengelolaan-buku {
+        width: 94%;
+        margin-top: 22px;
+    }
+
+    .panel-tambah-buku,
+    .panel-daftar-buku {
+        padding: 20px 16px;
+        border-radius: 12px;
+    }
+
+    .judul-panel h1 {
+        font-size: 24px;
+    }
+
+    .judul-daftar h2 {
+        font-size: 21px;
+    }
+
+    .form-grid-buku {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .form-buku-group.full {
+        grid-column: auto;
+    }
+
+    .judul-daftar {
+        align-items: stretch;
+    }
+
+    .form-cari-buku {
+        width: 100%;
+    }
+
+    .aksi-form-buku {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn-simpan-buku,
+    .btn-kembali-dashboard {
+        width: 100%;
+    }
+
+    .bagian-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

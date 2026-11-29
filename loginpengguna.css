@@ -1,0 +1,253 @@
+
+/* =========================================
+   LOGIN ANGGOTA
+   PERPUSTAKAAN AL-KAUTSAR MAN 2 REMBANG
+========================================= */
+
+:root {
+    --phthalo-green: #103713;
+    --maximum-green: #628B35;
+    --bone: #E2DBD0;
+    --milk: #FFFDF5;
+    --text: #1A1A1A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: var(--milk);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* LATAR HALAMAN */
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 20px;
+}
+
+/* KARTU LOGIN */
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    background: #ffffff;
+    padding: 42px 38px;
+    border: 1px solid var(--bone);
+    border-top: 7px solid var(--phthalo-green);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(16, 55, 19, 0.10);
+}
+
+/* LOGO DAN IDENTITAS */
+.login-logo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo-circle {
+    width: 58px;
+    height: 58px;
+    background: var(--phthalo-green);
+    color: var(--milk);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 auto 12px;
+}
+
+.login-logo h2 {
+    font-family: 'Roboto Condensed', sans-serif;
+    color: var(--phthalo-green);
+    font-size: 23px;
+}
+
+.login-logo p {
+    color: #777;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+/* JUDUL LOGIN */
+.login-heading {
+    margin-bottom: 28px;
+}
+
+.login-heading h1 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 28px;
+    color: var(--phthalo-green);
+    margin-bottom: 8px;
+}
+
+.login-heading p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* FORM */
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 15px;
+    border: 1px solid var(--bone);
+    border-radius: 8px;
+    font-family: 'Lato', sans-serif;
+    font-size: 15px;
+    outline: none;
+    background: #fff;
+}
+
+.form-group input:focus {
+    border-color: var(--maximum-green);
+    box-shadow: 0 0 0 3px rgba(98, 139, 53, 0.12);
+}
+
+.form-group input::placeholder {
+    color: #b7b7b7;
+}
+
+/* PASSWORD */
+.password-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: var(--maximum-green);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* INGAT SAYA */
+.login-options {
+    display: flex;
+    justify-content: flex-start;
+    margin: 5px 0 24px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.remember input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--maximum-green);
+}
+
+/* TOMBOL LOGIN */
+.btn-login {
+    width: 100%;
+    height: 53px;
+    background: var(--phthalo-green);
+    color: var(--milk);
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: var(--maximum-green);
+}
+
+/* PENDAFTARAN */
+.register-section {
+    text-align: center;
+    border-top: 1px solid var(--bone);
+    margin-top: 28px;
+    padding-top: 23px;
+}
+
+.register-section p {
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.btn-register {
+    display: inline-block;
+    padding: 12px 25px;
+    background: var(--maximum-green);
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-register:hover {
+    background: var(--phthalo-green);
+}
+
+/* FOOTER */
+.login-footer {
+    text-align: center;
+    margin-top: 35px;
+    padding-top: 18px;
+    border-top: 1px solid var(--bone);
+    color: #777;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.login-footer span {
+    color: var(--maximum-green);
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 15px;
+    }
+
+    .login-card {
+        padding: 32px 23px;
+    }
+
+    .login-logo h2 {
+        font-size: 21px;
+    }
+
+    .login-heading h1 {
+        font-size: 25px;
+    }
+}

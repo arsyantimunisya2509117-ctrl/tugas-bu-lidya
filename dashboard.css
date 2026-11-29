@@ -1,0 +1,400 @@
+
+/* =========================================
+   DASHBOARD PETUGAS PERPUSTAKAAN
+   PERPUSTAKAAN AL-KAUTSAR MAN 2 REMBANG
+========================================= */
+
+/* WARNA DASAR */
+:root {
+    --hijau-gelap: #103713;
+    --hijau: #628B35;
+    --krem: #E2DBD0;
+    --putih-krem: #FFFDF5;
+    --teks: #1A1A1A;
+    --putih: #FFFFFF;
+    --abu: #F4F4F0;
+    --abu-teks: #626262;
+}
+
+/* =========================================
+   PENGATURAN DASAR
+========================================= */
+
+.dashboard-wrapper {
+    width: 100%;
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 22px;
+    color: var(--teks);
+    font-family: 'Lato', sans-serif;
+}
+
+.dashboard-wrapper * {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   SAMBUTAN PETUGAS
+========================================= */
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: linear-gradient(120deg, #103713, #285B2B);
+    color: var(--putih);
+    padding: 32px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 18px rgba(16, 55, 19, 0.12);
+}
+
+.dashboard-welcome h1 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 30px;
+    margin: 0 0 10px;
+    line-height: 1.3;
+}
+
+.dashboard-welcome p {
+    margin: 7px 0;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.dashboard-welcome strong {
+    color: #E4EEDB;
+}
+
+/* TOMBOL KELUAR */
+
+.btn-keluar {
+    display: inline-block;
+    background: var(--putih-krem);
+    color: var(--hijau-gelap);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+    white-space: nowrap;
+}
+
+.btn-keluar:hover {
+    background: var(--krem);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   SIDEBAR DAN KONTEN
+========================================= */
+
+.dashboard-body {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 25px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+
+.dashboard-sidebar {
+    background: var(--putih);
+    border: 1px solid var(--krem);
+    border-radius: 13px;
+    padding: 23px 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.dashboard-sidebar h3 {
+    color: var(--hijau-gelap);
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 18px;
+    margin: 0 0 20px;
+    padding: 0 8px 14px;
+    border-bottom: 2px solid var(--krem);
+}
+
+/* MENU SIDEBAR */
+
+.menu-dashboard {
+    display: block;
+    color: #333333;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.menu-dashboard:hover {
+    background: #EDF3E9;
+    color: var(--hijau-gelap);
+    padding-left: 18px;
+}
+
+.menu-dashboard.aktif {
+    background: var(--hijau-gelap);
+    color: var(--putih);
+}
+
+/* =========================================
+   KONTEN UTAMA
+========================================= */
+
+.dashboard-content {
+    min-width: 0;
+}
+
+.dashboard-content > h2 {
+    color: var(--hijau-gelap);
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 27px;
+    margin: 3px 0 9px;
+}
+
+.dashboard-intro {
+    color: var(--abu-teks);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   KARTU MENU DASHBOARD
+========================================= */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 210px;
+    background: var(--putih);
+    border: 1px solid var(--krem);
+    border-radius: 13px;
+    padding: 23px 20px;
+    text-decoration: none;
+    color: var(--teks);
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.dashboard-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--hijau);
+}
+
+.dashboard-card:hover {
+    border-color: var(--hijau);
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(16, 55, 19, 0.10);
+}
+
+/* IKON KARTU */
+
+.card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: #EDF3E9;
+    border-radius: 12px;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+/* JUDUL KARTU */
+
+.dashboard-card h3 {
+    color: var(--hijau-gelap);
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 0 0 9px;
+}
+
+/* DESKRIPSI KARTU */
+
+.dashboard-card p {
+    color: var(--abu-teks);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 7px;
+}
+
+.dashboard-card p strong {
+    color: var(--hijau);
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* =========================================
+   PANEL DATA ANGGOTA TERBARU
+========================================= */
+
+.dashboard-panel {
+    background: var(--putih);
+    border: 1px solid var(--krem);
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.dashboard-panel h2 {
+    color: var(--hijau-gelap);
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 23px;
+    margin: 0 0 9px;
+}
+
+.dashboard-panel > p {
+    color: var(--abu-teks);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+/* =========================================
+   TABEL ANGGOTA
+========================================= */
+
+.tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.tabel-dashboard {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+.tabel-dashboard th {
+    background: var(--hijau-gelap);
+    color: var(--putih);
+    padding: 15px 14px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.tabel-dashboard td {
+    padding: 14px;
+    border-bottom: 1px solid #EAE6DE;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tabel-dashboard tbody tr:nth-child(even) {
+    background: var(--putih-krem);
+}
+
+.tabel-dashboard tbody tr:hover {
+    background: #EDF3E9;
+}
+
+/* =========================================
+   TAMPILAN TABLET
+========================================= */
+
+@media screen and (max-width: 1000px) {
+
+    .dashboard-body {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   TAMPILAN HP
+========================================= */
+
+@media screen and (max-width: 650px) {
+
+    .dashboard-wrapper {
+        padding: 0 12px;
+        margin: 22px auto;
+    }
+
+    .dashboard-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 23px;
+        gap: 18px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-welcome p {
+        font-size: 13px;
+    }
+
+    .dashboard-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .dashboard-sidebar {
+        padding: 18px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .dashboard-card {
+        min-height: auto;
+        padding: 21px;
+    }
+
+    .dashboard-content > h2 {
+        font-size: 24px;
+    }
+
+    .dashboard-panel {
+        padding: 17px;
+    }
+
+    .dashboard-panel h2 {
+        font-size: 21px;
+    }
+
+    .tabel-dashboard th,
+    .tabel-dashboard td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .btn-keluar {
+        padding: 10px 20px;
+    }
+
+}

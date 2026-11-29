@@ -1,0 +1,866 @@
+
+/* =========================================
+   DASHBOARD PENGGUNA
+   PERPUSTAKAAN AL-KAUTSAR MAN 2 REMBANG
+========================================= */
+
+
+/* =========================================
+   1. RESET DAN PENGATURAN DASAR
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    background: #FFFDF5;
+    color: #1A1A1A;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   2. HEADER
+========================================= */
+
+.header {
+    background: #103713;
+    color: #FFFDF5;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo-area img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.logo-area h1 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.logo-area p {
+    font-size: 14px;
+    color: #E2DBD0;
+}
+
+.user-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 14px;
+}
+
+.user-area strong {
+    color: #FFFFFF;
+}
+
+.btn-logout {
+    display: inline-block;
+    background: #628B35;
+    color: #FFFFFF;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #7BA849;
+}
+
+
+/* =========================================
+   3. NAVBAR
+========================================= */
+
+.navbar {
+    background: #FFFFFF;
+    display: flex;
+    justify-content: center;
+    gap: 45px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #E2DBD0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.menu-link {
+    color: #333333;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 8px 4px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.menu-link:hover {
+    color: #628B35;
+}
+
+.menu-link.aktif {
+    color: #103713;
+}
+
+.menu-link.aktif::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -16px;
+    width: 100%;
+    height: 3px;
+    background: #628B35;
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   4. CONTAINER DAN JUDUL BAGIAN
+========================================= */
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 45px auto;
+    min-height: 500px;
+}
+
+.judul-bagian {
+    font-family: 'Roboto Condensed', sans-serif;
+    color: #103713;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.deskripsi-bagian {
+    color: #666666;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   5. FILTER KATALOG
+========================================= */
+
+.filter-katalog {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.filter-katalog input,
+.filter-katalog select {
+    padding: 13px 15px;
+    border: 1px solid #D5D5D5;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #FFFFFF;
+    outline: none;
+}
+
+.filter-katalog input {
+    flex: 1;
+    min-width: 0;
+}
+
+.filter-katalog select {
+    width: 220px;
+    cursor: pointer;
+}
+
+.filter-katalog input:focus,
+.filter-katalog select:focus {
+    border-color: #628B35;
+    box-shadow: 0 0 0 3px rgba(98, 139, 53, 0.12);
+}
+
+
+/* =========================================
+   6. DAFTAR BUKU
+========================================= */
+
+.daftar-buku {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.kartu-buku {
+    background: #FFFFFF;
+    border: 1px solid #E2DBD0;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kartu-buku:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.1);
+}
+
+.kartu-buku img {
+    width: 100%;
+    height: 245px;
+    object-fit: contain;
+    background: #F5F2E9;
+    padding: 12px;
+}
+
+.info-buku {
+    padding: 18px;
+}
+
+.info-buku h3 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 19px;
+    color: #103713;
+    margin-bottom: 12px;
+}
+
+.info-buku p {
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 7px;
+}
+
+.btn-detail {
+    display: inline-block;
+    background: #103713;
+    color: #FFFFFF;
+    padding: 10px 17px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.btn-detail:hover {
+    background: #628B35;
+}
+
+
+/* =========================================
+   7. PESAN BUKU TIDAK DITEMUKAN
+========================================= */
+
+#pesanKosong {
+    margin-top: 25px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px dashed #B7C5B0;
+    border-radius: 8px;
+    color: #666666;
+    text-align: center;
+}
+
+
+/* =========================================
+   8. BAGIAN LAYANAN
+========================================= */
+
+.bagian-peminjaman {
+    margin-top: 30px;
+}
+
+.judul-layanan {
+    color: #103713;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.deskripsi-layanan {
+    color: #555555;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+
+/* =========================================
+   9. DAFTAR PEMINJAMAN
+========================================= */
+
+.daftar-peminjaman {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+.kartu-peminjaman {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E2DBD0;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.kartu-peminjaman:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+
+/* GAMBAR BUKU PEMINJAMAN */
+
+.gambar-peminjaman {
+    width: 115px;
+    height: 155px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: #F5F2E9;
+}
+
+
+/* GAMBAR KOSONG */
+
+.gambar-kosong {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E2DBD0;
+    color: #555555;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px;
+}
+
+
+/* DETAIL PEMINJAMAN */
+
+.detail-peminjaman {
+    flex: 1;
+    min-width: 0;
+}
+
+.detail-peminjaman h4 {
+    color: #103713;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.detail-peminjaman p {
+    color: #555555;
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.detail-peminjaman p strong {
+    color: #333333;
+}
+
+
+/* =========================================
+   10. STATUS PEMINJAMAN
+========================================= */
+
+.status-peminjaman {
+    display: inline-block;
+    margin-top: 9px;
+    padding: 7px 13px;
+    background: #E5F2E3;
+    color: #24612B;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.status-dikembalikan {
+    background: #E5F2E3;
+    color: #24612B;
+}
+
+
+/* =========================================
+   11. TOMBOL LAYANAN DAN PENGEMBALIAN
+========================================= */
+
+.btn-layanan {
+    display: inline-block;
+    background: #103713;
+    color: #FFFFFF;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-layanan:hover {
+    background: #628B35;
+}
+
+.form-pengembalian {
+    margin-top: 18px;
+}
+
+.form-pengembalian button {
+    width: auto;
+}
+
+
+/* =========================================
+   12. PESAN HASIL TRANSAKSI
+========================================= */
+
+.pesan-transaksi {
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pesan-transaksi.berhasil {
+    background: #E5F2E3;
+    color: #24612B;
+    border: 1px solid #B8D8B4;
+}
+
+.pesan-transaksi.gagal {
+    background: #FBE9E7;
+    color: #A52A2A;
+    border: 1px solid #E5B4AE;
+}
+
+
+/* =========================================
+   13. PEMINJAMAN KOSONG
+========================================= */
+
+.peminjaman-kosong {
+    padding: 35px 25px;
+    background: #FFFFFF;
+    border: 1px dashed #B7C5B0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.peminjaman-kosong h4 {
+    color: #103713;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.peminjaman-kosong p {
+    color: #666666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   14. RIWAYAT PENGEMBALIAN
+========================================= */
+
+.bagian-riwayat {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid #E2DBD0;
+}
+
+.kartu-riwayat {
+    border-color: #B8D8B4;
+}
+
+.kartu-riwayat .status-dikembalikan {
+    background: #E5F2E3;
+    color: #24612B;
+}
+
+
+/* =========================================
+   15. TENTANG KAMI
+========================================= */
+
+.tentang-hero {
+    background: #103713;
+    color: #FFFFFF;
+    padding: 55px 45px;
+    border-radius: 14px;
+    margin-bottom: 35px;
+}
+
+.tentang-label,
+.komitmen-label {
+    display: inline-block;
+    color: #D5E5C8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.tentang-hero h2 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.tentang-hero p {
+    max-width: 650px;
+    color: #E8EFE5;
+    font-size: 15px;
+}
+
+.tentang-pembuka,
+.tentang-digital,
+.tentang-informasi {
+    background: #FFFFFF;
+    border: 1px solid #E2DBD0;
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 25px;
+}
+
+.tentang-judul {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.garis-hijau {
+    display: inline-block;
+    width: 5px;
+    height: 28px;
+    background: #628B35;
+    border-radius: 5px;
+}
+
+.tentang-judul h3 {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 24px;
+    color: #103713;
+}
+
+.tentang-pembuka p,
+.tentang-digital p {
+    color: #555555;
+    font-size: 15px;
+    margin-bottom: 14px;
+    text-align: justify;
+}
+
+
+/* INFORMASI PERPUSTAKAAN */
+
+.info-perpustakaan {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.item-informasi {
+    background: #FFFDF5;
+    border: 1px solid #E2DBD0;
+    padding: 20px;
+    border-radius: 9px;
+}
+
+.ikon-info {
+    display: inline-block;
+    color: #628B35;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.item-informasi p {
+    color: #777777;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.item-informasi strong {
+    color: #103713;
+    font-size: 14px;
+}
+
+
+/* KOMITMEN PERPUSTAKAAN */
+
+.tentang-komitmen {
+    background: #E8EFE5;
+    border-radius: 12px;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.tentang-komitmen .komitmen-label {
+    color: #628B35;
+}
+
+.tentang-komitmen h3 {
+    color: #103713;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.tentang-komitmen p {
+    max-width: 700px;
+    margin: 0 auto 20px;
+    color: #555555;
+    font-size: 15px;
+}
+
+.kutipan-komitmen {
+    color: #103713;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    font-style: italic;
+}
+
+
+/* =========================================
+   16. FOOTER
+========================================= */
+
+.footer {
+    background: #103713;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 23px 15px;
+    margin-top: 50px;
+}
+
+.footer p {
+    font-size: 13px;
+}
+
+
+/* =========================================
+   17. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .header {
+        padding: 16px 4%;
+    }
+
+    .logo-area h1 {
+        font-size: 23px;
+    }
+
+    .daftar-buku {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+
+/* =========================================
+   18. RESPONSIVE HP
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 5%;
+    }
+
+    .logo-area img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .logo-area h1 {
+        font-size: 21px;
+    }
+
+    .user-area {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .navbar {
+        gap: 20px;
+        padding: 14px 10px;
+    }
+
+    .menu-link {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .judul-bagian {
+        font-size: 28px;
+    }
+
+    .filter-katalog {
+        flex-direction: column;
+    }
+
+    .filter-katalog select {
+        width: 100%;
+    }
+
+    .daftar-buku {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .kartu-buku img {
+        height: 175px;
+    }
+
+    .info-buku {
+        padding: 12px;
+    }
+
+    .info-buku h3 {
+        font-size: 16px;
+    }
+
+    .info-buku p {
+        font-size: 12px;
+    }
+
+    .btn-detail {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .daftar-peminjaman {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu-peminjaman {
+        flex-direction: row;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .gambar-peminjaman {
+        width: 95px;
+        height: 135px;
+    }
+
+    .detail-peminjaman h4 {
+        font-size: 17px;
+    }
+
+    .detail-peminjaman p {
+        font-size: 12px;
+    }
+
+    .form-pengembalian button {
+        width: 100%;
+    }
+
+    .tentang-hero {
+        padding: 35px 25px;
+    }
+
+    .tentang-hero h2 {
+        font-size: 32px;
+    }
+
+    .tentang-pembuka,
+    .tentang-digital,
+    .tentang-informasi {
+        padding: 20px;
+    }
+
+    .tentang-judul h3 {
+        font-size: 21px;
+    }
+
+    .tentang-komitmen {
+        padding: 30px 20px;
+    }
+
+    .tentang-komitmen h3 {
+        font-size: 24px;
+    }
+
+    .kutipan-komitmen {
+        font-size: 18px;
+    }
+
+    .footer p {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================
+   19. RESPONSIVE HP KECIL
+========================================= */
+
+@media (max-width: 380px) {
+
+    .daftar-buku {
+        grid-template-columns: 1fr;
+    }
+
+    .kartu-peminjaman {
+        flex-direction: column;
+    }
+
+    .gambar-peminjaman {
+        width: 115px;
+        height: 150px;
+    }
+
+    .navbar {
+        gap: 13px;
+    }
+}
